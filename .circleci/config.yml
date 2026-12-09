@@ -19,6 +19,9 @@ jobs:
       name: android/android-docker
       resource-class: medium
       tag: "2024.01.1"
+    environment:
+      JVM_OPTS: -Xmx2048m
+      GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dorg.gradle.workers.max=2 -Dkotlin.daemon.jvm.options=-Xmx1024m"
     steps:
       - checkout
       - restore_cache:
